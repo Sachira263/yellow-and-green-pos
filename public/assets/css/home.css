@@ -1,0 +1,62 @@
+.heroSection {
+    padding: 25px;
+}
+
+
+.subHeroTxt {
+    font-size: 1.1em;
+}
+
+
+.bg-ash {
+    background-color: #1A1D1E;
+}
+
+.gradientText {
+    background-image: -webkit-linear-gradient(0deg, rgba(106, 65, 251, 1) 35%, rgba(244, 153, 87, 1) 75%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.teamSwiper1,
+.teamSwiper2,
+.tagSlider {
+    mask-image: linear-gradient(to right, transparent 0%, black 20% 80%, transparent 100%);
+}
+
+.text-offWhite{
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+.light-border-bottom{
+    border-bottom: 1px solid rgba(230, 229, 229, 0.7);
+}
+
+
+  /* Media Query for Laptops and Desktops */
+  @media (min-width: 1025px) and (max-width: 1280px){
+
+    .w_lg_50 {
+        width: 65% !important;
+    }
+
+}
+
+
+
+/* Media Query for Large screens */
+@media (min-width: 1281px) {
+
+    .heroSection {
+        padding: 25px 100px;
+    }
+
+
+    .w_lg_50 {
+        width: 60% !important;
+    }
+
+}
+

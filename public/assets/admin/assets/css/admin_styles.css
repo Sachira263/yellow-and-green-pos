@@ -1,0 +1,43 @@
+.dataTables_wrapper .dataTables_length {
+    padding-left: 20px !important;
+    margin-bottom: 20px !important;
+    margin-top: 20px !important;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    padding-right: 20px !important;
+    margin-bottom: 20px !important;
+    margin-top: 20px !important;
+}
+
+.dataTables_paginate {
+    padding-right: 20px !important;
+    margin-bottom: 20px !important;
+    margin-top: 20px !important;
+}
+
+.dataTables_info {
+    padding-left: 20px !important;
+    margin-bottom: 20px !important;
+    margin-top: 20px !important;
+}
+
+.hidden-text {
+    display: none;
+}
+
+.btn-secondary-2 {
+    background-color: #f7f8f9;
+}
+
+.btn-secondary-2:hover {
+    background-color: #ececec;
+}
+
+.image-preview {
+    display: none;
+    width: 200px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
