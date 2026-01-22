@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\UserController;
@@ -53,7 +54,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/stockDelete', [StockController::class, 'DeleteStock']);
     Route::get('/viewStock{productId}', [StockController::class, 'ViewStock']);
 
+    //pos
+    Route::get('/posView', [PosController::class, 'PosView']);
+    Route::get('/pos/search-item', [PosController::class, 'PosBarcode']);
+    Route::post('/pos/complete-sale', [PosController::class, 'CompleteSale']);
+    Route::get('/pos/bill/{invoiceId}', [PosController::class, 'BillView']);
+    Route::get('/invoiceView/{invoiceId}', [PosController::class, 'BillView']);
+
+    //transaction 
+
+    Route::get('/transactions', [PosController::class, 'Transactions']);
+    Route::get('/invoiceView/{invoiceId}', [PosController::class, 'InvoiceView']);
 
 
-
+    
 });

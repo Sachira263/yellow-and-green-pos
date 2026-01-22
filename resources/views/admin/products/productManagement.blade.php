@@ -68,7 +68,7 @@
                                     <div class="card">
                                         <div class="card-body">
                                             <table id="datatable-buttons"
-                                                class="table table-dark table-bordered table-hover dt-responsive nowrap w-100">
+                                                class="table  table-bordered table-hover dt-responsive nowrap w-100">
 
 
                                                 <thead>

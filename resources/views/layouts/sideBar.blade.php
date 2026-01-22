@@ -39,8 +39,8 @@
             <span class="menu-header-text">Sales</span>
         </li>
 
-        <li class="menu-item {{ Request::is('pos*') ? 'active bg-warning' : '' }}">
-            <a href="{{ url('/pos') }}" class="menu-link text-white">
+        <li class="menu-item {{ Request::is('posView') ? 'active bg-warning' : '' }}">
+            <a href="{{ url('/posView') }}" class="menu-link text-white">
                 <i class="menu-icon tf-icons bx bx-cart text-white"></i>
                 <div>Point of Sale</div>
             </a>

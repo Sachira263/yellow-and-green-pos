@@ -15,7 +15,7 @@
                             <div class="app-brand justify-content-center">
                                 <a href="" class="app-brand-link gap-2">
 
-                                    <img src="{{ asset('assets/img/logo.jpeg') }}" alt="" height="45">
+                                    <img src="{{ asset('assets/img/logo-top.png') }}" alt="" height="45">
                                     <span class="app-brand-text demo text-body fw-bold"></span>
                                 </a>
                             </div>
