@@ -31,10 +31,9 @@
 
 
                                 @if ($role == 'Admin')
-                                   
                                     <a href="{{ url('stockManagement') }}" class="btn btn-dark">
-                                                                        <i class="bx bx-arrow-back text-white"></i> Back
-                                                                    </a>
+                                        <i class="bx bx-arrow-back text-white"></i> Back
+                                    </a>
                                 @endif
 
 
@@ -71,26 +70,24 @@
                                                 class="table  table-bordered table-hover dt-responsive nowrap w-100">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product Name</th>
+                                                        <th>Product Code</th>
+                                                        <th>Quantity</th>
                                                         <th>Buying Price</th>
                                                         <th>Selling Price</th>
                                                         <th>Discount Price</th>
-                                                        <th>Actions</th>
+
                                                     </tr>
                                                 </thead>
                                                 <tbody class="table-border-bottom-0">
                                                     @if (!empty($stock))
                                                         @foreach ($stock as $item)
                                                             <tr>
-                                                                <td>{{ $item->productName }}</td>
+                                                                <td>{{ $item->productCode }}</td>
+                                                                <td>{{ $item->qty }}</td>
                                                                 <td>{{ $item->buyingPrice }}</td>
                                                                 <td>{{ $item->sellingPrice }}</td>
                                                                 <td>{{ $item->discountPrice }}</td>
-                                                                <td>
-                                                                    <a href="{{ url('viewStock/' . $item->productId) }}">
-                                                                        <i class="bx bx-show text-dark"></i>
-                                                                    </a>
-                                                                </td>
+
                                                             </tr>
                                                         @endforeach
                                                     @else

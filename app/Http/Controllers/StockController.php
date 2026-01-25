@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PosProduct;
 use App\Models\PosProductStock;
+use App\Models\PosStockUpdateHistory;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,12 +16,13 @@ class StockController extends Controller
     {
         try {
 
-            $stock = DB::table('pos_product_stocks')
-                ->join('pos_products', 'pos_products.productId', '=', 'pos_product_stocks.productId')
+            $stock = DB::table('pos_products')
+                ->join('pos_suppliers', 'pos_suppliers.supplierId', '=', 'pos_products.supplierId')
+                ->join('pos_categories', 'pos_categories.categoryId', '=', 'pos_products.categoryId')
                 ->where('pos_products.isActive', '=', 1)
-                ->select('pos_products.productName', 'pos_product_stocks.*')->orderBy('pos_products.productName')->get();
+                ->select('pos_products.*', 'pos_suppliers.supplierName', 'pos_categories.category')->orderBy('pos_products.productCode')->get();
 
-            $product = PosProduct::where('isActive', '=', 1)->orderBy('productName', 'asc')->get();
+            $product = PosProduct::where('isActive', '=', 1)->orderBy('productCode', 'asc')->get();
 
             return view('admin.stock.stockManagement', compact('stock', 'product'));
         } catch (Exception $e) {
@@ -74,7 +76,7 @@ class StockController extends Controller
             $stock->save();
 
 
-            $history = new PosProductStock();
+            $history = new PosStockUpdateHistory();
             $history->productId = $request->productId;
             $history->stockId = $stockId;
             $history->qty = $request->qty;
@@ -83,6 +85,7 @@ class StockController extends Controller
             $history->discountPrice = $request->discountPrice;
             $history->date = date('Y-m-d');  
             $stock->save();
+
 
             $currentStock = PosProduct::where('productId', $request->productId)
                 ->first();
@@ -149,7 +152,7 @@ class StockController extends Controller
                 ->join('pos_products', 'pos_products.productId', '=', 'pos_product_stocks.productId')
                 ->where('pos_products.isActive', '=', 1)
                 ->where('pos_product_stocks.productId', '=', $productId)
-                ->select('pos_products.productName', 'pos_product_stocks.*')->orderBy('pos_products.productName')->get();
+                ->select('pos_products.productCode', 'pos_product_stocks.*')->orderBy('pos_products.productCode')->get();
 
            
 

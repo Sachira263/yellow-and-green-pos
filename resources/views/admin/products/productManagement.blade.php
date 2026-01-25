@@ -68,15 +68,15 @@
                                     <div class="card">
                                         <div class="card-body">
                                             <table id="datatable-buttons"
-                                                class="table table-dark table-bordered table-hover dt-responsive nowrap w-100">
+                                                class="table  table-bordered table-hover dt-responsive nowrap w-100">
 
 
                                                 <thead>
                                                     <tr>
-                                                        <th>Product Name</th>
+                                                        <th>Product Code</th>
+                                                        <th>Category</th>
+                                                        <th>Supplier</th>
                                                         <th>Barcode</th>
-                                                        <th>Size</th>
-                                                        
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -84,22 +84,22 @@
                                                     @if (!empty($data))
                                                         @foreach ($data as $item)
                                                             <tr>
-                                                                <td>{{ $item->productName }}</td>
+                                                                <td>{{ $item->productCode }}</td>
+                                                                <td>{{ $item->category }}</td>
+                                                                <td>{{ $item->supplierName }}</td>
                                                                 <td>{{ $item->barcode }}</td>
-                                                                <td>{{ $item->size }}</td>
-                                                                
+
                                                                 <td>
-                                                                    <a href="javascript:void(0)" class="text-primary me-2"
+                                                                    {{-- <a href="javascript:void(0)" class="text-primary me-2"
                                                                         data-bs-toggle="modal" data-bs-target="#edit-modal"
                                                                         data-productid="{{ $item->productId }}"
-                                                                        data-productname="{{ $item->productName }}"
+                                                                        data-categoryid="{{ $item->categoryId }}"
                                                                         data-barcode="{{ $item->barcode }}"
-                                                                        data-size="{{ $item->size }}"
-                                                                        data-qty="{{ $item->qty }}">
+                                                                        data-supplierid="{{ $item->supplierId }}">
                                                                         <i class="bx bx-edit-alt fs-5"></i>
-                                                                    </a>
+                                                                    </a> --}}
 
-                                                                    <!-- Delete -->
+
                                                                     <a href="javascript:void(0)" class="text-danger"
                                                                         data-bs-toggle="modal"
                                                                         data-bs-target="#delete-modal"
@@ -116,7 +116,6 @@
                                                             </tr>
                                                         @endforeach
                                                     @else
-                                                      
                                                     @endif
 
                                                 </tbody>
@@ -124,7 +123,7 @@
                                             </table>
                                         </div>
                                     </div>
-                                </div> <!-- end col -->
+                                </div>
                             </div>
 
 
@@ -134,46 +133,69 @@
             </div>
         </div>
 
-        {{--  Create Modal  --}}
         <div class="modal fade" id="create-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-md">
                 <div class="modal-content rounded-4 shadow">
 
-                    <!-- Header -->
                     <div class="modal-header bg-light border-bottom">
                         <h5 class="modal-title fw-semibold">
-                            <i class="bx bx-plus-circle text-dark me-1"></i> Add Stock
+                            <i class="bx bx-plus-circle text-dark me-1"></i> Add Product
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
-                    <!-- Body -->
                     <div class="modal-body">
                         <form action="{{ url('addProduct') }}" method="POST">
                             @csrf
 
-                            <!-- Product Name -->
                             <div class="mb-3">
-                                <label class="form-label fw-medium">Product Name</label>
-                                <input type="text" name="productName" class="form-control rounded-3"
-                                    placeholder="-- Enter product name --" required pattern="^[A-Za-z0-9][A-Za-z0-9\- ]*$">
-                            </div>
-
-                            <!-- Size -->
-                            <div class="mb-3">
-                                <label class="form-label fw-medium">Size</label>
-                                <select name="size" class="form-select rounded-3" required>
-                                    <option value="" disabled selected>-- Select Size --</option>
-                                    <option>XS</option>
-                                    <option>S</option>
-                                    <option>M</option>
-                                    <option>L</option>
-                                    <option>XL</option>
-                                    <option>XXL</option>
+                                <label class="form-label fw-medium">Category</label>
+                                <select id="categoryId" name="categoryId" class="form-control" required>
+                                    <option value="" selected disabled>-- Select Category --</option>
+                                    @if (!empty($category))
+                                        @foreach ($category as $item)
+                                            <option value="{{ $item->categoryId }}">{{ $item->category }}</option>
+                                        @endforeach
+                                    @endif
                                 </select>
                             </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-medium">Supplier</label>
+                                <select id="supplier" name="supplierId" class="form-control" required>
+                                    <option value="" selected disabled>-- Select Supplier --</option>
+                                    @if (!empty($supplier))
+                                        @foreach ($supplier as $item)
+                                            <option value="{{ $item->supplierId }}">{{ $item->supplierName }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Quantity</label>
+                                <input type="number" name="qty" class="form-control" min="0" step="1"
+                                    placeholder="-- Enter quantity --" required>
+                            </div>
 
-                            <!-- Footer -->
+                            <!-- Buying Price -->
+                            <div class="mb-3">
+                                <label class="form-label">Buying Price</label>
+                                <input type="number" name="buyingPrice" class="form-control" min="0"
+                                    step="0.01" placeholder="-- Enter buying price --" required>
+                            </div>
+
+                            <!-- Selling Price -->
+                            <div class="mb-3">
+                                <label class="form-label">Selling Price</label>
+                                <input type="number" name="sellingPrice" class="form-control" min="0"
+                                    step="0.01" placeholder="-- Enter selling price --" required>
+                            </div>
+
+                            <!-- Discount Price -->
+                            <div class="mb-3">
+                                <label class="form-label">Discount Price</label>
+                                <input type="number" name="discountPrice" class="form-control" min="0"
+                                    step="0.01" placeholder="-- Enter discount price --">
+                            </div>
                             <div class="d-flex justify-content-end gap-2 pt-3">
                                 <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
                                     Cancel
@@ -210,20 +232,7 @@
 
                             <div class="mb-3">
                                 <label class="form-label fw-medium">Product Name</label>
-                                <input type="text" name="productName" id="edit_productName"
-                                    class="form-control rounded-3" required>
-                            </div>
 
-                            <div class="mb-3">
-                                <label class="form-label fw-medium">Size</label>
-                                <select name="size" id="edit_size" class="form-select rounded-3" required>
-                                    <option>XS</option>
-                                    <option>S</option>
-                                    <option>M</option>
-                                    <option>L</option>
-                                    <option>XL</option>
-                                    <option>XXL</option>
-                                </select>
                             </div>
                         </div>
 

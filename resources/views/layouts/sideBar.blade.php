@@ -8,12 +8,12 @@
 
     <div class="app-brand demo text-center">
         <a href="{{ url('dashboard') }}" class="app-brand-link">
-            <img class="img-fluid" src="{{ URL::asset('/assets/img/logo-sidebar.png') }}"
-                 alt="" style="height:250px; width:250px">
+            <img class="img-fluid" src="{{ URL::asset('/assets/img/logo-sidebar.png') }}" alt=""
+                style="height:250px; width:250px">
         </a>
 
         <a href="javascript:void(0);"
-           class="layout-menu-toggle menu-link text-white text-large ms-auto d-block d-xl-none">
+            class="layout-menu-toggle menu-link text-white text-large ms-auto d-block d-xl-none">
             <i class="bx bx-chevron-left bx-sm align-middle"></i>
         </a>
     </div>
@@ -23,7 +23,7 @@
     <ul class="menu-inner py-1">
 
         {{-- Dashboard --}}
-        <li class="menu-header small text-uppercase text-warning">
+        {{-- <li class="menu-header small text-uppercase text-warning">
             <span class="menu-header-text">Dashboard</span>
         </li>
 
@@ -32,19 +32,27 @@
                 <i class="menu-icon tf-icons bx bx-home-circle text-white"></i>
                 <div>Dashboard</div>
             </a>
-        </li>
+        </li> --}}
 
         {{-- Sales --}}
         <li class="menu-header small text-uppercase text-warning">
             <span class="menu-header-text">Sales</span>
         </li>
 
-        <li class="menu-item {{ Request::is('pos*') ? 'active bg-warning' : '' }}">
-            <a href="{{ url('/pos') }}" class="menu-link text-white">
+        <li class="menu-item {{ Request::is('posView') ? 'active bg-warning' : '' }}">
+            <a href="{{ url('/posView') }}" class="menu-link text-white">
                 <i class="menu-icon tf-icons bx bx-cart text-white"></i>
                 <div>Point of Sale</div>
             </a>
         </li>
+
+
+        {{-- <li class="menu-item {{ Request::is('returnAndExchange*') ? 'active bg-warning' : '' }}">
+            <a href="{{ url('/returnAndExchange') }}" class="menu-link text-white">
+                <i class="menu-icon tf-icons bx bx-refresh text-white"></i>
+                <div>Returns & Exchange</div>
+            </a>
+        </li> --}}
 
         <li class="menu-item {{ Request::is('transactions*') ? 'active bg-warning' : '' }}">
             <a href="{{ url('/transactions') }}" class="menu-link text-white">
@@ -71,9 +79,23 @@
                 <div>Stock Management</div>
             </a>
         </li>
+        <li class="menu-item {{ Request::is('categoryManagement*') ? 'active bg-warning' : '' }}">
+            <a href="{{ url('/categoryManagement') }}" class="menu-link text-white">
+                <i class="menu-icon tf-icons bx bx-category text-white"></i>
+                <div>Category Management</div>
+            </a>
+        </li>
+
+        <li class="menu-item {{ Request::is('supplierManagement*') ? 'active bg-warning' : '' }}">
+            <a href="{{ url('/supplierManagement') }}" class="menu-link text-white">
+                <i class="menu-icon tf-icons bx bxs-truck text-white"></i>
+                <div>Supplier Management</div>
+            </a>
+        </li>
+
 
         {{-- Reports --}}
-        <li class="menu-header small text-uppercase text-warning">
+        {{-- <li class="menu-header small text-uppercase text-warning">
             <span class="menu-header-text">Reports</span>
         </li>
 
@@ -89,7 +111,7 @@
                 <i class="menu-icon tf-icons bx bx-line-chart text-white"></i>
                 <div>Inventory Report</div>
             </a>
-        </li>
+        </li> --}}
 
         {{-- Administration --}}
         <li class="menu-header small text-uppercase text-warning">
@@ -103,8 +125,8 @@
             </a>
         </li>
 
-        <li class="menu-item {{ Request::is('settings*') ? 'active bg-warning' : '' }}">
-            <a href="{{ url('/settings') }}" class="menu-link text-white">
+        <li class="menu-item {{ Request::is('userProfile*') ? 'active bg-warning' : '' }}">
+            <a href="{{ url('/userProfile') }}" class="menu-link text-white">
                 <i class="menu-icon tf-icons bx bx-cog text-white"></i>
                 <div>Settings</div>
             </a>

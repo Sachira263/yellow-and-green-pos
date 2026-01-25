@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -53,7 +56,32 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/stockDelete', [StockController::class, 'DeleteStock']);
     Route::get('/viewStock{productId}', [StockController::class, 'ViewStock']);
 
+    //pos
+    Route::get('/posView', [PosController::class, 'PosView']);
+    Route::get('/pos/search-item', [PosController::class, 'PosBarcode']);
+    Route::post('/pos/complete-sale', [PosController::class, 'CompleteSale']);
+    Route::get('/pos/bill/{invoiceId}', [PosController::class, 'BillView']);
+    Route::get('/invoiceView/{invoiceId}', [PosController::class, 'BillView']);
 
+    //Transaction 
 
+    Route::get('/transactions', [PosController::class, 'Transactions']);
+    Route::get('/invoiceView/{invoiceId}', [PosController::class, 'InvoiceView']);
 
+    //Return and Exchange
+    Route::get('/addReturn', [PosController::class, 'AddReturnPage']);
+    Route::get('/returnAndExchange', [PosController::class, 'ReturnAndExchange']);
+    Route::post('/getProductDetails', [PosController::class, 'GetProductDetails']);
+
+    //Supplier Management
+    Route::get('/supplierManagement', [SupplierController::class, 'SupplierManagement']);
+    Route::post('/addSupplier', [SupplierController::class, 'AddSupplier']);
+    Route::post('/editSupplier', [SupplierController::class, 'EditSupplier']);
+    Route::post('/supplierDelete', [SupplierController::class, 'DeleteSupplier']);
+
+    //Category Management
+    Route::get('/categoryManagement', [CategoryController::class, 'CategoryManagement']);
+    Route::post('/addCategory', [CategoryController::class, 'AddCategory']);
+    Route::post('/editCategory', [CategoryController::class, 'EditCategory']);
+    Route::post('/categoryDelete', [CategoryController::class, 'DeleteCategory']);
 });

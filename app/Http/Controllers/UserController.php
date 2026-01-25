@@ -63,12 +63,8 @@ class UserController extends Controller
 
     public function Dashboard()
     {
-
-
         try {
-
-
-            return view('admin.dashboard');
+            return view('dashboard');
         } catch (Exception $e) {
 
             return redirect()->back()->withErrors(['error' => 'Something went wrong. Please try again.']);
@@ -94,91 +90,57 @@ class UserController extends Controller
 
     public function UserManagement()
     {
-        // try {
+        try {
 
             $data = User::get();
-            
-            return view('user.userManagement')->with('data', $data);
-            
-        // } catch (Exception $e) {
 
-        //     return redirect()->back()->withErrors(['error' => 'Something went wrong. Please try again.']);
-        // }
+            return view('user.userManagement')->with('data', $data);
+        } catch (Exception $e) {
+
+            return redirect()->back()->withErrors(['error' => 'Something went wrong. Please try again.']);
+        }
     }
 
     public function AddUser(Request $request)
     {
-
         try {
 
-            //    return $request->designation;
-            if (DB::table('users')->where('email', $request->email)
-                ->exists()
-            ) {
 
-                return redirect()->back()->withErrors(['User email Already Exists']);
-            } else {
+            $request->validate([
+                'name'     => 'required|string|max:255',
+                'email'    => 'required|email|unique:users,email',
+                'contact'  => 'required|string|max:20',
+                'password' => 'required|min:6',
+                'role'     => 'required'
+            ], [
+                'email.unique'   => 'User email already exists',
+                'password.min'   => 'The password must be at least 6 characters'
+            ]);
 
-                $request->validate([
-                    'password' => 'required|min:6',
-                ], [
-                    'password.min' => 'The new password field must be at least 6 characters.',
-                ]);
-                if (!empty($request->profileImage)) {
-                    $image = $request->profileImage->getClientOriginalName();
-                    $productImagePath = $request->profileImage->move(public_path('users'), $image);
+            do {
+                $userId = Str::random(7);
+            } while (User::where('userId', $userId)->exists());
 
-                    $this->validate($request, [
-                        'email' => 'unique:users'
-                    ]);
+            $user = new User();
+            $user->userId   = $userId;
+            $user->name     = $request->name;
+            $user->email    = $request->email;
+            $user->contact  = $request->contact;
+            $user->password = Hash::make($request->password);
+            $user->role     = $request->role;
+            $user->isActive = 1;
+            $user->save();
 
-
-                    $userId = Str::random(7);
-
-                    $user = new User;
-
-                    $user->userId = $userId;
-                    $user->name = $request->name;
-                    $user->email = $request->email;
-                    $user->contact = $request->contact;
-                    $user->image = $image;
-                    $user->password = Hash::make($request->password);
-                    $user->role = $request->role;
-                    $user->designation = $request->designation;
-                    $user->isActive = 1;
-
-                    $user->save();
-                } else {
-                    $this->validate($request, [
-                        'email' => 'unique:users'
-                    ]);
-
-
-                    $userId = Str::random(7);
-
-                    $user = new User;
-
-                    $user->userId = $userId;
-                    $user->name = $request->name;
-                    $user->email = $request->email;
-                    $user->contact = $request->contact;
-                    $user->image = 'default.jpg';
-                    $user->password = Hash::make($request->password);
-                    $user->designation = $request->designation;
-                    $user->role = $request->role;
-                    $user->isActive = 1;
-
-                    $user->save();
-                }
-            }
-
-            return redirect()->back()->with('message', 'User Added Successfully !');
+            return redirect()->back()->with('message', 'User Added Successfully!');
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            return redirect()->back()->withErrors(['Something Went Wrong']);
+            return redirect()->back()->withErrors([
+                'error' => 'Something went wrong'
+            ]);
         }
     }
+
 
     public function EditUser(Request $request)
     {
@@ -216,10 +178,6 @@ class UserController extends Controller
 
             $user = User::find($id);
 
-            $role = $user->role;
-
-
-
             return redirect()->back()->with('message', 'User Disabled Successfully');
         } catch (Exception $e) {
             return redirect()->back()->withErrors(['Something Went Wrong']);
@@ -235,11 +193,6 @@ class UserController extends Controller
 
             $user = User::find($id);
 
-            $role = $user->role;
-
-
-
-            // return  $role;
             return redirect()->back()->with('message', 'User Reactivated Successfully');
         } catch (Exception $e) {
             return redirect()->back()->withErrors(['Something Went Wrong']);
@@ -250,9 +203,10 @@ class UserController extends Controller
     {
 
         try {
-            $id = $request->id;
+            $userId = $request->userId;
+            
 
-            User::where(['id' => $id])->update([
+            User::where(['id' => $userId])->update([
                 'password' => Hash::make($request->pwd)
             ]);
             return redirect()->back()->with('message', 'Password Reset Successfully');
