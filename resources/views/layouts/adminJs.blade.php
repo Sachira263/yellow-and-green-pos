@@ -41,8 +41,9 @@
 <script src="{{ URL::asset('/assets/admin/assets/js/dashboards-analytics.js') }}"></script>
 
 <script async defer src="https://buttons.github.io/buttons.js"></script>
-<script src="{{ url('assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
+{{-- <script src="{{ url('assets/libs/sweetalert2/sweetalert2.min.js') }}"></script> --}}
 
 {{-- swiper Js vesion 11 --}}
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="{{ URL::asset('assets/js/swiper.js') }}"></script>
+

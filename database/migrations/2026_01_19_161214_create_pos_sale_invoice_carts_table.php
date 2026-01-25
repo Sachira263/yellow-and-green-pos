@@ -15,7 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('invoiceId');
             $table->string('productId');
-            $table->decimal('price');
+            $table->decimal('buyingPrice');
+            $table->decimal('sellingPrice');
+            $table->decimal('discountPrice');
             $table->integer('qty');
             $table->tinyInteger('isActive')->default(1);
             $table->timestamps();

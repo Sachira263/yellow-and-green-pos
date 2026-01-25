@@ -62,10 +62,8 @@
                                                     <tr>
                                                         <th>Invoice Number</th>
                                                         <th>Total Amount</th>
-                                                        <th>Paid Amount</th>
                                                         <th>Payment Method</th>
                                                         <th>Date</th>
-
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -76,7 +74,7 @@
                                                             <tr>
                                                                 <td>{{ $item->invoiceId }}</td>
                                                                 <td>{{ number_format($item->totalAmount, 2) }}</td>
-                                                                <td>{{ number_format($item->paidAmount, 2) }}</td>
+
                                                                 <td>{{ ucfirst($item->paymentMethod) }}</td>
                                                                 <td>{{ $item->date }}</td>
 
@@ -144,7 +142,8 @@
 
                                 <thead class="table-light">
                                     <tr>
-                                        <th>Item</th>
+                                        <th>Product Code</th>
+                                         <th>Category</th>
                                         <th class="text-end">Qty</th>
                                         <th class="text-end">Price</th>
                                         <th class="text-end">Total</th>
@@ -228,13 +227,14 @@
                             // Items
                             let rows = '';
                             res.items.forEach(item => {
-                                let total = item.price * item.qty;
+                                let total = item.discountPrice * item.qty;
 
                                 rows += `
                         <tr>
-                            <td>${item.productName}</td>
+                            <td>${item.productCode}</td>
+                            <td>${item.category}</td>
                             <td class="text-end">${item.qty}</td>
-                            <td class="text-end">${parseFloat(item.price).toFixed(2)}</td>
+                            <td class="text-end">${parseFloat(item.discountPrice).toFixed(2)}</td>
                             <td class="text-end">${total.toFixed(2)}</td>
                         </tr>
                     `;

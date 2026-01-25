@@ -2,7 +2,7 @@
     $id = session('id');
     $name = session('name');
     $role = session('role');
-    $image = session('image');
+    
 @endphp
 <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
     id="layout-navbar">
@@ -30,7 +30,7 @@
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar ">
                         <!-- user image -->
-                        <img src="{{ URL::to('/') }}/users/{{$image}}"
+                        <img src="{{ asset('assets/img/user.png') }}"
                             class="w-px-40 h-px-40 rounded-circle" />
                     </div>
                 </a>
@@ -42,7 +42,7 @@
                                 <div class="flex-shrink-0 me-3">
                                     <div class="avatar">
                                         <!-- user image -->
-                                        <img src="{{ URL::to('/') }}/users/{{$image}}"  class="w-px-40 h-px-40 rounded-circle" />
+                                        <img src="{{ asset('assets/img/user.png') }}"  class="w-px-40 h-px-40 rounded-circle" />
                                     </div>
                                 </div>
                                 <div class="flex-grow-1">

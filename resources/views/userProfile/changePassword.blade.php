@@ -9,7 +9,7 @@
     <div class="layout-wrapper layout-content-navbar">
         <div class="layout-container">
 
-            @include('layouts.userSideBar')
+            @include('layouts.sideBar')
 
             <div class="layout-page">
 
@@ -20,9 +20,17 @@
 
                 <div class="container-xxl flex-grow-1 container-p-y">
                     <div class="d-flex justify-content-between  py-3 mb-4">
-                        <h4 class="fw-bold"><span class="text-muted fw-light"></span>Change Password</h4>
+                            <div>
+                                <h4 class="mb-sm-0 font-size-18">Security</h4>
 
-                    </div>
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Administration</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">Settings</li>
+                                </ol>
+                            </div>
+                          
+                        </div>
                     @if (session()->has('message'))
                         <div class="col-md-4">
                             <div class="alert alert-success alert-dismissible" role="alert">
@@ -52,7 +60,7 @@
                             <ul class="nav nav-pills flex-column flex-md-row mb-3">
                                 <li class="nav-item"><a class="nav-link " href="{{ url('/userProfile') }}"><i
                                             class="bx bx-user me-1"></i> Account</a></li>
-                                <li class="nav-item"><a class="nav-link active" href="{{ url('/changePasswordView') }}"><i
+                                <li class="nav-item"><a class="nav-link active text-white bg-dark rounded" href="{{ url('/changePasswordView') }}"><i
                                             class="bx bx-lock-alt me-1"></i> Security</a></li>
 
                             </ul>
@@ -99,7 +107,7 @@
                                                     </ul>
                                                 </div>
                                                 <div class="col-12 mt-1">
-                                                    <button type="submit" class="btn btn-primary me-2">Save
+                                                    <button type="submit" class="btn btn-dark me-2">Save
                                                         changes</button>
                                                 </div>
                                             </div>
@@ -114,7 +122,5 @@
         </div>
     </div>
 
-    @include('admin.users.patials.create-modal')
-    @include('admin.users.patials.edit-modal')
-    @include('admin.users.patials.password-modal')
+
 @endsection

@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('pos_products', function (Blueprint $table) {
             $table->id();
             $table->string('productId')->unique();
+            $table->string('productCode');
+            $table->string('supplierId');
+            $table->string('categoryId');
             $table->string('barcode')->unique();
-            $table->string('productName');
-            $table->string('size');
             $table->integer('qty');
             $table->tinyInteger('isActive')->default(1);
             $table->timestamps();

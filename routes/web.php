@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -61,11 +63,25 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/pos/bill/{invoiceId}', [PosController::class, 'BillView']);
     Route::get('/invoiceView/{invoiceId}', [PosController::class, 'BillView']);
 
-    //transaction 
+    //Transaction 
 
     Route::get('/transactions', [PosController::class, 'Transactions']);
     Route::get('/invoiceView/{invoiceId}', [PosController::class, 'InvoiceView']);
 
+    //Return and Exchange
+    Route::get('/addReturn', [PosController::class, 'AddReturnPage']);
+    Route::get('/returnAndExchange', [PosController::class, 'ReturnAndExchange']);
+    Route::post('/getProductDetails', [PosController::class, 'GetProductDetails']);
 
-    
+    //Supplier Management
+    Route::get('/supplierManagement', [SupplierController::class, 'SupplierManagement']);
+    Route::post('/addSupplier', [SupplierController::class, 'AddSupplier']);
+    Route::post('/editSupplier', [SupplierController::class, 'EditSupplier']);
+    Route::post('/supplierDelete', [SupplierController::class, 'DeleteSupplier']);
+
+    //Category Management
+    Route::get('/categoryManagement', [CategoryController::class, 'CategoryManagement']);
+    Route::post('/addCategory', [CategoryController::class, 'AddCategory']);
+    Route::post('/editCategory', [CategoryController::class, 'EditCategory']);
+    Route::post('/categoryDelete', [CategoryController::class, 'DeleteCategory']);
 });

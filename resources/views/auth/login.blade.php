@@ -15,7 +15,7 @@
                             <div class="app-brand justify-content-center">
                                 <a href="" class="app-brand-link gap-2">
 
-                                    <img src="{{ asset('assets/img/logo-top.png') }}" alt="" height="45">
+                                    <img src="{{ asset('assets/img/logo-top.png') }}" alt="" height="90">
                                     <span class="app-brand-text demo text-body fw-bold"></span>
                                 </a>
                             </div>
@@ -78,13 +78,20 @@
                                 <div class="divider-text">Design & Develop by </div>
                             </div>
 
-                            <div class="d-flex justify-content-center">
-                                <p>
-                                    <script>
-                                        document.write(new Date().getFullYear())
-                                    </script>
+                            <div class="d-flex justify-content-center text-center">
+                                <p class="mb-0">
+                                    <span id="year"></span> ©
+                                    <a href="https://innovior.lk/" target="_blank" rel="noopener noreferrer">
+                                        Innovior Software Solutions
+                                    </a><br>
+                                    +94 778 778 828
                                 </p>
                             </div>
+
+                            <script>
+                                document.getElementById("year").textContent = new Date().getFullYear();
+                            </script>
+
                         </div>
                     </div>
                 </div>

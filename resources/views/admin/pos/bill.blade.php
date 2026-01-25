@@ -10,6 +10,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            color: #000 !important;
         }
 
         @page {
@@ -23,6 +24,7 @@
             margin: 0 auto;
             padding: 0;
             background: white;
+            font-weight: 600;
         }
 
         .receipt {
@@ -34,132 +36,109 @@
             text-align: center;
         }
 
-        .text-right {
-            text-align: right;
-        }
-
-        .logo {
-            max-width: 50mm;
-            height: auto;
-            margin: 0 auto 5px;
-            display: block;
-        }
-
         .shop-name {
-            font-size: 20px;
-            font-weight: bold;
+            font-size: 22px;
+            font-weight: 900;
             text-transform: uppercase;
             margin-bottom: 2px;
             letter-spacing: 1px;
         }
 
         .shop-info {
-            font-size: 11px;
-            line-height: 1.4;
+            font-size: 13px;
+            line-height: 1.5;
             margin-bottom: 3px;
         }
 
         .divider {
-            border-top: 1px dashed #000;
+            border-top: 2px dashed #000;
             margin: 8px 0;
         }
 
         .stars {
             text-align: center;
-            font-size: 11px;
+            font-size: 13px;
             letter-spacing: 1px;
             margin: 5px 0;
+            font-weight: bold;
         }
 
         .receipt-title {
-            font-size: 16px;
-            font-weight: bold;
+            font-size: 18px;
+            font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 2px;
             margin: 8px 0;
         }
 
         .info-line {
-            font-size: 11px;
-            margin: 3px 0;
+            font-size: 13px;
+            margin: 4px 0;
             display: flex;
             justify-content: space-between;
         }
 
-        .items-table {
+        .items-table,
+        .total-section {
             width: 100%;
-            font-size: 11px;
             margin: 10px 0;
         }
 
-        .items-header {
-            font-weight: bold;
-            border-bottom: 1px solid #000;
-            padding-bottom: 5px;
-            margin-bottom: 5px;
+        .items-table table,
+        .total-section table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
         }
 
-        .item-row {
-            margin: 5px 0;
+        .items-table th,
+        .items-table td,
+        .total-section td {
+            padding: 3px 0;
         }
 
-        .item-details {
-            display: flex;
-            justify-content: space-between;
-            padding-left: 10px;
-            font-size: 10px;
+        .items-table th {
+            font-weight: 900;
+            border-bottom: 2px solid #000;
         }
 
-        .total-section {
-            margin-top: 10px;
-            font-size: 11px;
-        }
-
-        .total-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 4px 0;
+        .total-section tr {
+            font-weight: 700;
         }
 
         .grand-total {
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: 900;
             border-top: 2px solid #000;
             border-bottom: 2px solid #000;
-            padding: 5px 0;
-            margin: 8px 0;
-        }
-
-        .payment-info {
-            font-size: 11px;
-            margin: 5px 0;
+            padding: 6px 0;
+            margin: 10px 0;
         }
 
         .thank-you {
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 1px;
             margin: 10px 0;
         }
 
         .footer-text {
-            font-size: 10px;
+            font-size: 12px;
+            font-weight: bold;
             line-height: 1.4;
             margin-top: 8px;
         }
 
         @media print {
-            body {
-                width: 80mm;
-            }
-
             .no-print {
                 display: none !important;
             }
+
+            body {
+                width: 80mm;
+            }
         }
 
-        /* Centered buttons */
         .button-center {
             text-align: center;
             margin-bottom: 10px;
@@ -169,27 +148,19 @@
             display: inline-block;
             margin: 0 5px;
             padding: 10px 18px;
-            font-size: 13px;
             border: none;
             border-radius: 5px;
-            color: #fff;
+            color: #fff !important;
             cursor: pointer;
+            text-decoration: none;
         }
 
         .button-center .print-btn.print {
             background: #333;
         }
 
-        .button-center .print-btn.print:hover {
-            background: #555;
-        }
-
         .button-center .print-btn.back {
             background: #666;
-        }
-
-        .button-center .print-btn.back:hover {
-            background: #888;
         }
     </style>
 </head>
@@ -197,16 +168,15 @@
 <body>
     <div class="receipt">
 
-        <!-- Centered Buttons -->
+        <!-- Buttons -->
         <div class="button-center no-print">
             <button class="print-btn print" onclick="window.print()">🖨️ Print</button>
             <a href="{{ url('/posView') }}" class="print-btn back">⬅️ Back</a>
         </div>
 
-        <!-- Header -->
+        <!-- Shop Header -->
         <div class="text-center">
-            <img class="logo" src="{{ URL::asset('/assets/img/logo-top.png') }}" alt="Logo">
-            {{-- <div class="shop-name">Yellow & Green</div> --}}
+            <div class="shop-name">Yellow & Green</div>
             <div class="shop-info">Address: No: 118 A Natharanpotha Kundasale</div>
             <div class="shop-info">Telp. 0776441994 / 0762085502</div>
         </div>
@@ -237,62 +207,60 @@
 
         <div class="divider"></div>
 
-        <!-- Items -->
+        <!-- Items Table -->
         <div class="items-table">
-            <div class="items-header">
-                <div style="display: flex; justify-content: space-between;">
-                    <span>Description</span>
-                    <span>Qty x Price</span>
-                    <span>Total</span>
-                </div>
-            </div>
-
-            @php
-                $subtotal = 0;
-            @endphp
-
-            @foreach ($invoiceData as $item)
-                @php
-                    $itemTotal = $item->price * $item->qty;
-                    $subtotal += $itemTotal;
-                @endphp
-                <div class="item-row">
-                    <div style="display: flex; justify-content: space-between; margin: 3px 0;">
-                        <div>{{ $item->productName }}</div>
-                        <div>{{ $item->qty }} x {{ number_format($item->price, 1) }}</div>
-                        <div>{{ number_format($itemTotal, 1) }}</div>
-                    </div>
-                </div>
-            @endforeach
+            <table>
+                <thead>
+                    <tr>
+                        <th style="text-align: left;">Description</th>
+                        <th style="text-align: center;">Qty x Price</th>
+                        <th style="text-align: right;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @php $subtotal = 0; @endphp
+                    @foreach ($invoiceData as $item)
+                        @php
+                            $itemTotal = $item->discountPrice * $item->qty;
+                            $subtotal += $itemTotal;
+                        @endphp
+                        <tr>
+                            <td>{{ $item->category }}</td>
+                            <td style="text-align: center;">{{ $item->qty }} x {{ number_format($item->discountPrice, 1) }}</td>
+                            <td style="text-align: right;">{{ number_format($itemTotal, 1) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
 
         <div class="stars">* * * * * * * * * * * * * * * *</div>
 
-        <!-- Totals -->
+        <!-- Totals Table -->
         <div class="total-section">
-            <div class="total-row">
-                <span>Subtotal:</span>
-                <span>{{ number_format($subtotal, 1) }}</span>
-            </div>
-            <div class="total-row">
-                <span>Tax (0%):</span>
-                <span>0.0</span>
-            </div>
-            <div class="total-row grand-total">
-                <span>TOTAL</span>
-                <span>{{ number_format($subtotal, 1) }}</span>
-            </div>
-            <div class="total-row">
-                <span>Cash:</span>
-                <span>{{ number_format($invoice->paidAmount, 2) }}</span>
-            </div>
-            <div class="total-row">
-                <span>Change:</span>
-                <span>{{ number_format(($invoice->paidAmount) - $subtotal, 1) }}</span>
-            </div>
+            <table>
+                <tr>
+                    <td>Subtotal:</td>
+                    <td style="text-align: right;">{{ number_format($subtotal, 1) }}</td>
+                </tr>
+                <tr>
+                    <td>Tax (0%):</td>
+                    <td style="text-align: right;">0.0</td>
+                </tr>
+                <tr class="grand-total">
+                    <td>TOTAL</td>
+                    <td style="text-align: right;">{{ number_format($subtotal, 1) }}</td>
+                </tr>
+                <tr>
+                    <td>Cash:</td>
+                    <td style="text-align: right;">{{ number_format($invoice->paidAmount, 2) }}</td>
+                </tr>
+                <tr>
+                    <td>Change:</td>
+                    <td style="text-align: right;">{{ number_format(($invoice->paidAmount) - $subtotal, 1) }}</td>
+                </tr>
+            </table>
         </div>
-
-
 
         <div class="stars">* * * * * * * * * * * * * * * *</div>
 
@@ -306,14 +274,8 @@
             ================================
         </div>
 
-        <div style="height: 20px;"></div>
+        <div style="height: 30px;"></div>
     </div>
-
-    <!-- Optional Auto-print & Close -->
-    <script>
-        // window.onload = () => window.print();
-        // window.onafterprint = () => window.close();
-    </script>
 </body>
 
 </html>

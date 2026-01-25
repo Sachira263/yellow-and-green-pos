@@ -52,7 +52,8 @@
                                                 <thead class="table-light">
                                                     <tr>
                                                         <th width="5%">#</th>
-                                                        <th>Item Name</th>
+                                                        <th>Code</th>
+                                                        <th>Category</th>
                                                         <th width="20%">Price (Edit)</th>
                                                         <th width="15%">Qty</th>
                                                         <th width="15%">Subtotal</th>
@@ -61,7 +62,7 @@
                                                 </thead>
                                                 <tbody id="cartItems">
                                                     <tr id="emptyCart">
-                                                        <td colspan="6" class="text-center text-muted py-5">
+                                                        <td colspan="7" class="text-center text-muted py-5">
                                                             <i class="bx bx-cart bx-lg"></i>
                                                             <p class="mt-2">No items added yet.</p>
                                                         </td>
@@ -158,7 +159,8 @@
                         <table class="table table-hover mb-0">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Name</th>
+                                    <th>Code</th>
+                                    <th>Category</th>
                                     <th>Price</th>
                                     <th>Stock</th>
                                     <th>Action</th>
@@ -173,8 +175,8 @@
 
         <style>
             /* #barcodeInput {
-                            border: 2px solid #233446;
-                        } */
+                                    border: 2px solid #233446;
+                                } */
 
             .quantity-control {
                 max-width: 120px;
@@ -192,13 +194,36 @@
             document.addEventListener('DOMContentLoaded', function() {
                 const barcodeInput = document.getElementById('barcodeInput');
                 const paidInput = document.getElementById('paidAmount');
+                const paymentCash = document.getElementById('paymentCash');
+                const paymentCard = document.getElementById('paymentCard');
 
                 barcodeInput.focus();
                 barcodeInput.addEventListener('keypress', e => {
                     if (e.key === 'Enter') searchBarcode();
                 });
                 paidInput.addEventListener('input', calculateChange);
+
+                paymentCash.addEventListener('change', handlePaymentMethod);
+                paymentCard.addEventListener('change', handlePaymentMethod);
             });
+
+            function handlePaymentMethod() {
+                const paidInput = document.getElementById('paidAmount');
+                const totalAmount = parseFloat(document.getElementById('totalAmount').textContent.replace('Rs. ', '')) || 0;
+
+                if (document.getElementById('paymentCard').checked) {
+
+                    paidInput.value = totalAmount.toFixed(2);
+                    paidInput.readOnly = true;
+                } else {
+
+                    paidInput.value = '';
+                    paidInput.readOnly = false;
+                }
+
+                calculateChange();
+            }
+
 
             function searchBarcode() {
                 const barcode = document.getElementById('barcodeInput').value.trim();
@@ -227,7 +252,8 @@
                     const strItem = encodeURIComponent(JSON.stringify(item));
                     body.innerHTML += `
                         <tr>
-                            <td>${item.productName}</td>
+                            <td>${item.productCode}</td>
+                            <td>${item.category}</td>
                             <td>Rs. ${parseFloat(item.sellingPrice).toFixed(2)}</td>
                             <td>${item.qty}</td>
                             <td>
@@ -248,9 +274,9 @@
 
             function handleAddToCartLogic(item) {
                 const price = parseFloat(item.sellingPrice);
-                const sell = parseFloat(item.sell); // Selling Price (from backend)
+                const sell = parseFloat(item.sell);
                 const buy = parseFloat(item.buy);
-                // Check if same product AND same price exists
+
                 const existing = cart.find(i => i.id === item.productId && i.price === price);
 
                 if (existing) {
@@ -258,7 +284,8 @@
                 } else {
                     cart.push({
                         id: item.productId,
-                        name: item.productName,
+                        name: item.productCode,
+                        category: item.category,
                         price: price,
                         sell: sell,
                         buy: buy,
@@ -298,6 +325,7 @@
                         <tr>
                             <td>${index + 1}</td>
                             <td>${item.name}</td>
+                            <td>${item.category}</td>
                             <td>
                                 <div class="input-group input-group-sm cart-price-input">
                                     <span class="input-group-text">Rs.</span>
@@ -330,8 +358,7 @@
                 document.getElementById('totalQty').textContent = cart.reduce((sum, i) => sum + i.quantity, 0);
                 document.getElementById('totalAmount').textContent = `Rs. ${totalAmount.toFixed(2)}`;
 
-                // Always recalculate payment status whenever the cart changes
-                calculateChange();
+                handlePaymentMethod();
             }
 
             function calculateChange() {
