@@ -2,21 +2,35 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        DB::table('users')->insert([
+            'userId' => 'USR001',
+            'name' => 'Admin',
+            'email' => 'admin@gmail.com',
+            'role' => 'Admin',
+            'password' => bcrypt('password123'),
+            'isActive' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        DB::table('users')->insert([
+            'userId' => 'USR002',
+            'name' => 'Admin2',
+            'email' => 'admin2@gmail.com',
+            'role' => 'Admin',
+            'password' => bcrypt('password123'),
+            'isActive' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 }
+
+
